@@ -1,0 +1,48 @@
+{
+  "pill": "CRYPTO INSIGHT",
+  "date": "2026.12.23",
+  "tag": "機構・以太幣",
+  "title": [
+    "BitMine 持倉達 ETH 供應 5%",
+    "[[blue]]76 週連續增持正式結束[[/blue]]"
+  ],
+  "subtitle": "全球最大 ETH 儲備公司達標收手，估算未實現虧損逾 110 億美元",
+  "cards": [
+    {
+      "label": "ETH 總持倉",
+      "value": "611.6 萬枚",
+      "tone": "blue",
+      "note": [
+        "占全球供應約 5%",
+        "上週再增持 6,548 枚"
+      ],
+      "size": 48
+    },
+    {
+      "label": "增持節奏",
+      "value": "結束連買",
+      "tone": "focus",
+      "note": [
+        "連續增持 76 週告終",
+        "策略啟動約 17 個月"
+      ]
+    },
+    {
+      "label": "估算浮虧",
+      "value": "110.79 億",
+      "tone": "ink",
+      "note": [
+        "美元，第三方成本估算",
+        "非財報揭露、未代表賣出"
+      ]
+    }
+  ],
+  "opinion": [
+    "BitMine 達標就收手，ETH 少了一個",
+    "每週固定進場的大買家。",
+    "但它把約 85.5% 持倉拿去質押，停買不等於要賣。",
+    "[[b]]接下來要看：質押鎖倉撐住供給，還是情緒退潮？[[/b]]"
+  ],
+  "slug": "2026-12-23-bitmine-eth-5pct",
+  "source_url": "https://blockcast.it/2026/12/22/bitmine-reached-ethereum-5-percent-target-stops-buying-eth/"
+}

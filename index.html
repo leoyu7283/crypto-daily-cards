@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日加密觀點牆｜Leo Yu・創作者經濟 IMO</title>
+  <meta name="description" content="Leo Yu（創作者經濟 IMO / @imo_weekly）的每日加密觀點圖卡公開牆。">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="16x16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F8FC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --blue: #2563EB;
+      --blue-soft: #EFF4FF;
+      --blue-line: #DBE6FE;
+      --accent: #EA580C;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -12px rgba(15, 23, 42, .10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 45px 45px;
+    }
+
+    button, input { font: inherit; }
+
+    a { color: var(--blue); }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    header.hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .brand-block { display: grid; gap: 10px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-line);
+      color: #1D4ED8;
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .12em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 42em;
+    }
+
+    .handle {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .entry {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+    }
+
+    .entry:hover, .entry:focus-visible {
+      border-color: #BFDBFE;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .thumb {
+      aspect-ratio: 4 / 5;
+      background: #EEF2FF;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta {
+      padding: 16px 16px 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .entry h2 {
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .entry p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .empty, .error {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .48);
+      display: none;
+      align-items: stretch;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: min(1080px, 100%);
+      background: var(--card);
+      border-radius: 24px;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, .24);
+      overflow: auto;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      max-height: calc(100vh - 40px);
+    }
+
+    .modal-card {
+      background: var(--bg);
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .modal-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+    }
+
+    .download {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .modal-body {
+      padding: 24px 24px 28px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .close {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      color: var(--muted);
+      flex: none;
+    }
+
+    .modal h2 {
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .opinion {
+      background: var(--bg);
+      border-left: 6px solid var(--blue);
+      border-radius: 12px;
+      padding: 14px 16px;
+      line-height: 1.7;
+    }
+
+    .source a { font-weight: 700; }
+
+    .draft-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--blue-soft);
+      border-color: var(--blue-line);
+      color: var(--blue);
+    }
+
+    .draft {
+      white-space: pre-wrap;
+      font-family: inherit;
+      background: #F8FAFC;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      line-height: 1.75;
+      min-height: 140px;
+    }
+
+    .modal-bar {
+      display: none;
+    }
+
+    .copy {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .copy.copied { background: #047857; }
+
+    footer.site {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal { grid-template-columns: 1fr; }
+      header.hero { flex-direction: column; align-items: flex-start; }
+      .overlay { padding: 0; }
+      .modal {
+        width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        border: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .modal-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: 12px 16px;
+        background: #FFFFFF;
+        border-bottom: 1.5px solid var(--line);
+        grid-column: 1 / -1;
+      }
+      .modal-head .close { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(1120px, calc(100% - 20px)); padding-top: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .overlay { padding: 0; }
+      .modal {
+        width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-block">
+        <div class="pill"><span class="dot"></span>CRYPTO INSIGHT</div>
+        <h1>每日加密觀點牆｜Leo Yu・創作者經濟 IMO</h1>
+        <p class="lede">把每天一則加密新聞拆成 4:5 圖卡與可直接發布的 Threads、X、Substack Notes 草稿。公開瀏覽、搜尋與一鍵複製。</p>
+      </div>
+      <div class="handle">@imo_weekly</div>
+    </header>
+
+    <section class="toolbar" aria-label="搜尋與篩選">
+      <input class="search" id="search" type="search" placeholder="搜尋標題、標籤、觀點或草稿關鍵字" autocomplete="off">
+      <div class="pills" id="tags" role="toolbar" aria-label="標籤篩選"></div>
+    </section>
+
+    <p class="status" id="status">載入中…</p>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <footer class="site">
+      <span>Leo Yu｜創作者經濟 IMO</span>
+      <span>圖卡規格 1080×1350・4:5</span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-bar">
+        <strong>觀點詳情</strong>
+        <button class="close" id="close-mobile" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-card">
+        <img id="modal-image" alt="">
+        <a class="download" id="download" download>下載 PNG</a>
+      </div>
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <div class="meta-top">
+              <span class="date" id="modal-date"></span>
+              <span class="tag" id="modal-tag"></span>
+            </div>
+            <h2 id="modal-title"></h2>
+          </div>
+          <button class="close" id="close" type="button" aria-label="關閉">×</button>
+        </div>
+        <p class="lede" id="modal-subtitle"></p>
+        <div class="opinion" id="modal-opinion"></div>
+        <p class="source">新聞來源：<a id="modal-source" href="#" target="_blank" rel="noopener noreferrer">原文連結</a></p>
+        <div class="draft-toolbar">
+          <div class="tabs" id="tabs" role="tablist" aria-label="平台草稿">
+            <button class="tab" type="button" role="tab" data-platform="threads" aria-selected="true">Threads</button>
+            <button class="tab" type="button" role="tab" data-platform="x" aria-selected="false">X</button>
+            <button class="tab" type="button" role="tab" data-platform="substack" aria-selected="false">Substack Notes</button>
+          </div>
+          <button class="copy" id="copy" type="button">一鍵複製</button>
+        </div>
+        <pre class="draft" id="draft"></pre>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const ZWSP = "\u200B";
+    const state = {
+      entries: [],
+      query: "",
+      tag: "全部",
+      active: null,
+      platform: "threads",
+    };
+
+    const els = {
+      search: document.getElementById("search"),
+      tags: document.getElementById("tags"),
+      grid: document.getElementById("grid"),
+      status: document.getElementById("status"),
+      overlay: document.getElementById("overlay"),
+      close: document.getElementById("close"),
+      closeMobile: document.getElementById("close-mobile"),
+      image: document.getElementById("modal-image"),
+      download: document.getElementById("download"),
+      date: document.getElementById("modal-date"),
+      tag: document.getElementById("modal-tag"),
+      title: document.getElementById("modal-title"),
+      subtitle: document.getElementById("modal-subtitle"),
+      opinion: document.getElementById("modal-opinion"),
+      source: document.getElementById("modal-source"),
+      tabs: document.getElementById("tabs"),
+      draft: document.getElementById("draft"),
+      copy: document.getElementById("copy"),
+    };
+
+    function normalize(text) {
+      return String(text || "").toLowerCase();
+    }
+
+    function haystack(entry) {
+      return [
+        entry.date,
+        entry.slug,
+        entry.tag,
+        entry.title,
+        entry.subtitle,
+        entry.opinion,
+        entry.posts && entry.posts.threads,
+        entry.posts && entry.posts.x,
+        entry.posts && entry.posts.substack,
+      ].map(normalize).join("\n");
+    }
+
+    function filtered() {
+      const q = normalize(state.query.trim());
+      return state.entries.filter((entry) => {
+        const tagOk = state.tag === "全部" || entry.tag === state.tag;
+        const queryOk = !q || haystack(entry).includes(q);
+        return tagOk && queryOk;
+      });
+    }
+
+    function uniqueTags(entries) {
+      return ["全部", ...new Set(entries.map((entry) => entry.tag).filter(Boolean))];
+    }
+
+    function renderTags() {
+      els.tags.innerHTML = "";
+      uniqueTags(state.entries).forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn";
+        btn.textContent = tag;
+        btn.setAttribute("aria-pressed", String(state.tag === tag));
+        btn.addEventListener("click", () => {
+          state.tag = tag;
+          renderTags();
+          renderGrid();
+        });
+        els.tags.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const items = filtered();
+      els.grid.innerHTML = "";
+      if (!state.entries.length) {
+        els.status.textContent = "目前還沒有公開圖卡。";
+        els.grid.innerHTML = '<div class="empty">資料載入完成，但清單是空的。</div>';
+        return;
+      }
+      els.status.textContent = `共 ${items.length} 則觀點`;
+      if (!items.length) {
+        els.grid.innerHTML = '<div class="empty">沒有符合條件的圖卡，試試其他關鍵字或標籤。</div>';
+        return;
+      }
+      items.forEach((entry) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "entry";
+        btn.innerHTML = `
+          <div class="thumb"><img src="${entry.card_png}" alt="${escapeHtml(entry.title)}"></div>
+          <div class="meta">
+            <div class="meta-top">
+              <span class="date">${escapeHtml(entry.date)}</span>
+              <span class="tag">${escapeHtml(entry.tag)}</span>
+            </div>
+            <h2>${escapeHtml(entry.title)}</h2>
+            <p>${escapeHtml(entry.subtitle)}</p>
+          </div>
+        `;
+        btn.addEventListener("click", () => openModal(entry));
+        els.grid.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function currentDraft() {
+      if (!state.active) return "";
+      return (state.active.posts && state.active.posts[state.platform]) || "";
+    }
+
+    function renderDraft() {
+      els.draft.textContent = currentDraft();
+      [...els.tabs.querySelectorAll(".tab")].forEach((tab) => {
+        tab.setAttribute("aria-selected", String(tab.dataset.platform === state.platform));
+      });
+      els.copy.textContent = "一鍵複製";
+      els.copy.classList.remove("copied");
+    }
+
+    function openModal(entry, updateHash = true) {
+      state.active = entry;
+      state.platform = "threads";
+      els.image.src = entry.card_png;
+      els.image.alt = entry.title;
+      els.download.href = entry.card_png;
+      els.download.setAttribute("download", `${entry.slug}.png`);
+      els.date.textContent = entry.date;
+      els.tag.textContent = entry.tag;
+      els.title.textContent = entry.title;
+      els.subtitle.textContent = entry.subtitle;
+      els.opinion.textContent = entry.opinion;
+      els.source.href = entry.source_url;
+      renderDraft();
+      els.overlay.hidden = false;
+      els.overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      (window.matchMedia("(max-width: 900px)").matches ? els.closeMobile : els.close).focus();
+      if (updateHash) history.replaceState(null, "", `#${entry.slug}`);
+    }
+
+    function closeModal(updateHash = true) {
+      state.active = null;
+      els.overlay.classList.remove("open");
+      els.overlay.hidden = true;
+      document.body.style.overflow = "";
+      if (updateHash && location.hash) history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function syncFromHash() {
+      const slug = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (!slug) {
+        if (state.active) closeModal(false);
+        return;
+      }
+      const found = state.entries.find((entry) => entry.slug === slug);
+      if (found) openModal(found, false);
+    }
+
+    function preserveBlankLines(text) {
+      return String(text || "")
+        .replace(/\r\n/g, "\n")
+        .split("\n")
+        .map((line) => (line.trim() === "" ? ZWSP : line))
+        .join("\n");
+    }
+
+    async function copyDraft() {
+      const payload = preserveBlankLines(currentDraft());
+      try {
+        await navigator.clipboard.writeText(payload);
+      } catch (err) {
+        const area = document.createElement("textarea");
+        area.value = payload;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      els.copy.textContent = "已複製";
+      els.copy.classList.add("copied");
+    }
+
+    els.search.addEventListener("input", (event) => {
+      state.query = event.target.value;
+      renderGrid();
+    });
+
+    els.tabs.addEventListener("click", (event) => {
+      const tab = event.target.closest(".tab");
+      if (!tab) return;
+      state.platform = tab.dataset.platform;
+      renderDraft();
+    });
+
+    els.copy.addEventListener("click", copyDraft);
+    els.close.addEventListener("click", () => closeModal());
+    els.closeMobile.addEventListener("click", () => closeModal());
+    els.overlay.addEventListener("click", (event) => {
+      if (event.target === els.overlay) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && state.active) closeModal();
+    });
+    window.addEventListener("hashchange", syncFromHash);
+
+    async function boot() {
+      try {
+        const res = await fetch("./data/index.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("index.json 必須是陣列");
+        state.entries = data;
+        renderTags();
+        renderGrid();
+        syncFromHash();
+      } catch (err) {
+        els.status.textContent = "無法載入觀點牆資料。";
+        els.grid.innerHTML = `<div class="error">讀取 ./data/index.json 失敗：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

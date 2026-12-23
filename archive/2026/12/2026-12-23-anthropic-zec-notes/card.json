@@ -1,0 +1,47 @@
+{
+  "pill": "CRYPTO INSIGHT",
+  "date": "2026.12.23",
+  "tag": "AI × 抗量子",
+  "title": [
+    "Anthropic 公開 222 篇筆記",
+    "[[blue]]一句稱讚讓 ZEC 急漲四成[[/blue]]"
+  ],
+  "subtitle": "市場把 AI 實驗草稿當成升級利多，不到中午就回吐一半",
+  "cards": [
+    {
+      "label": "短線波動",
+      "value": "+40%",
+      "tone": "blue",
+      "note": [
+        "$597 衝上 $835，",
+        "不到中午回吐一半"
+      ]
+    },
+    {
+      "label": "筆記性質",
+      "value": "非升級提案",
+      "tone": "focus",
+      "note": [
+        "僅為 Claude",
+        "12 套實驗帳本"
+      ],
+      "size": 46
+    },
+    {
+      "label": "後量子代價",
+      "value": "3–5×",
+      "tone": "ink",
+      "note": [
+        "證明由 17.7 kB",
+        "增至 60–84 kB"
+      ]
+    }
+  ],
+  "opinion": [
+    "市場只截了開場一句「史上最先進的密碼學」",
+    "就衝進去拉盤，卻略過後段寫明這不是升級提案。",
+    "[[b]]基本面沒變時追消息面，最容易接最後一棒。[[/b]]"
+  ],
+  "slug": "2026-12-23-anthropic-zec-notes",
+  "source_url": "https://www.blocktempo.com/anthropic-publishes-crypto-notes-zcash-surges-bitcoin-post-quantum-upgrade/"
+}
