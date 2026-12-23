@@ -7,6 +7,10 @@
     "[[blue]]76 週連續增持正式結束[[/blue]]"
   ],
   "subtitle": "全球最大 ETH 儲備公司達標收手，估算未實現虧損逾 110 億美元",
+  "section": [
+    "KEY FACTS",
+    "關鍵事實"
+  ],
   "cards": [
     {
       "label": "ETH 總持倉",
@@ -15,8 +19,7 @@
       "note": [
         "占全球供應約 5%",
         "上週再增持 6,548 枚"
-      ],
-      "size": 48
+      ]
     },
     {
       "label": "增持節奏",
@@ -33,16 +36,19 @@
       "tone": "ink",
       "note": [
         "美元，第三方成本估算",
-        "非財報揭露、未代表賣出"
+        "非財報揭露",
+        "不代表賣出"
       ]
     }
   ],
+  "opinion_label": "主編筆記",
+  "opinion_size": 26,
   "opinion": [
-    "BitMine 達標就收手，ETH 少了一個",
-    "每週固定進場的大買家。",
-    "但它把約 85.5% 持倉拿去質押，停買不等於要賣。",
-    "[[b]]接下來要看：質押鎖倉撐住供給，還是情緒退潮？[[/b]]"
+    "BitMine 收手，ETH 少了每週固定托底的大買家。",
+    "好在約 85.5% 持倉都在質押，短期不太會流入市場砸盤，賣壓有限。",
+    "但少了固定護盤手，市場會不會覺得「沒人撐腰」而跟著賣？",
+    "賣壓有限，買盤卻少了一大塊。你覺得會有新買家接手嗎？"
   ],
-  "slug": "2026-12-23-bitmine-eth-5pct",
-  "source_url": "https://blockcast.it/2026/12/22/bitmine-reached-ethereum-5-percent-target-stops-buying-eth/"
+  "brand": "Leo Yu｜創作者經濟 IMO",
+  "handle": "@imo_weekly"
 }
