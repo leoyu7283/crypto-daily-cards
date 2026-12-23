@@ -6,41 +6,45 @@
     "Anthropic 公開 222 篇筆記",
     "[[blue]]一句稱讚讓 ZEC 急漲四成[[/blue]]"
   ],
-  "subtitle": "市場把 AI 實驗草稿當成升級利多，不到中午就回吐一半",
+  "subtitle": "市場把 AI 實驗筆記當成背書利多，不到中午就回吐一半",
   "cards": [
     {
       "label": "短線波動",
       "value": "+40%",
       "tone": "blue",
       "note": [
-        "$597 衝上 $835，",
+        "$597 衝上 $835",
         "不到中午回吐一半"
       ]
     },
     {
       "label": "筆記性質",
-      "value": "非升級提案",
+      "value": "不是升級提案",
       "tone": "focus",
       "note": [
         "僅為 Claude",
         "12 套實驗帳本"
       ],
-      "size": 46
+      "size": 42
     },
     {
-      "label": "後量子代價",
-      "value": "3–5×",
+      "label": "抗量子代價",
+      "value": "肥 3–5 倍",
       "tone": "ink",
       "note": [
-        "證明由 17.7 kB",
-        "增至 60–84 kB"
-      ]
+        "交易驗證檔變肥大",
+        "短期還難直接落地"
+      ],
+      "size": 50
     }
   ],
+  "opinion_label": "主編筆記",
+  "opinion_size": 31,
   "opinion": [
-    "市場只截了開場一句「史上最先進的密碼學」",
-    "就衝進去拉盤，卻略過後段寫明這不是升級提案。",
-    "[[b]]基本面沒變時追消息面，最容易接最後一棒。[[/b]]"
+    "市場只看到開場那句「史上最先進的密碼學」價格就先衝惹",
+    "但筆記後面有說，這不是升級提案",
+    "222 篇筆記裡，談加密貨幣的只有 2 篇",
+    "基本面沒變，只追消息，最容易當接盤俠"
   ],
   "slug": "2026-12-23-anthropic-zec-notes",
   "source_url": "https://www.blocktempo.com/anthropic-publishes-crypto-notes-zcash-surges-bitcoin-post-quantum-upgrade/"
