@@ -14,7 +14,8 @@ JSON 欄位：
   cards       三欄 list，每欄 {"label": str, "value": str 或 list[str]（多行）, "tone": "blue"|"ink"|"focus", "note": str 或 list[str]}
               tone 預設 "ink"；"focus"（#EA580C）全張最多一欄
   opinion     觀點文字，str 或 list[str]（每項一行，建議手動斷行避免破詞）；同樣支援 [[blue]] / [[focus]] / [[b]]
-  opinion_label 預設 "LEO 觀點"
+  opinion_label 預設 "主編筆記"
+  opinion_size  觀點內文字級 px（整數，22–38，預設 34）；行高比例：32–38px 用 1.65、27–31px 用 1.58、22–26px 用 1.52
   brand / handle  預設 "Leo Yu｜創作者經濟 IMO" / "@imo_weekly"
   out         輸出 PNG 路徑（可被 --out 覆蓋）
 
@@ -54,13 +55,17 @@ h1{margin-top:60px;font-size:70px;font-weight:800;line-height:1.22;letter-spacin
 .cards{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:20px;padding:28px 22px 28px;
  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10);
- display:flex;flex-direction:column;min-height:290px}
+ display:flex;flex-direction:column;justify-content:flex-start;min-height:290px}
 .clabel{align-self:flex-start;font-size:22px;font-weight:600;color:#475569;padding:6px 12px;border-radius:8px;background:#F1F5F9;letter-spacing:.04em}
-.big{margin-top:auto;padding-top:30px;font-size:54px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#0F172A}
+.big{margin-top:18px;font-size:54px;font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#0F172A}
 .big.blue{color:#2563EB}
 .big.focus{color:#EA580C}
-.big .ln2{display:block}
-.note{margin-top:16px;font-size:22px;font-weight:500;color:#475569;line-height:1.45;letter-spacing:-.01em}
+.big .ln2{display:block;white-space:nowrap}
+/* 三欄固定由上往下排：大數字佔固定高度（= 54px × 1.15）並以底線對齊，
+   小註固定從同一條上緣往下長，行數 1–3 行都不影響標籤、大數字位置 */
+.big{height:62px;display:flex;flex-direction:column;justify-content:flex-end}
+.big.multi{height:auto;min-height:62px}
+.note{margin-top:12px;font-size:22px;font-weight:500;color:#475569;line-height:1.45;letter-spacing:-.01em}
 .op{margin-top:44px;background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:22px;
  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10);
  position:relative;overflow:hidden;padding:40px 44px 44px 48px;flex-shrink:0}
@@ -68,8 +73,9 @@ h1{margin-top:60px;font-size:70px;font-weight:800;line-height:1.22;letter-spacin
 .oplabel{display:flex;align-items:center;gap:14px}
 .oplabel .en{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:.18em;color:#2563EB}
 .oplabel .zh{font-size:26px;font-weight:700;color:#0F172A}
-.optext{margin-top:20px;font-size:34px;font-weight:500;line-height:1.65;letter-spacing:.005em}
-.optext b{font-weight:800;color:#0F172A}
+.optext{margin-top:20px;font-size:34px;font-weight:400;color:#334155;line-height:1.65;letter-spacing:.005em}
+.optext b{font-weight:700;color:#0F172A}
+.optext .blue,.optext .focus{font-weight:700}
 .spacer{flex:1;min-height:28px}
 .foot{border-top:1.5px solid #E2E8F0;padding-top:28px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:26px;font-weight:700}
@@ -78,12 +84,19 @@ h1{margin-top:60px;font-size:70px;font-weight:800;line-height:1.22;letter-spacin
 
 
 def rich(text: str) -> str:
-    """Escape HTML then expand [[blue]] / [[focus]] / [[b]] markers."""
+    """Escape HTML then expand inline markers.
+
+    支援 **文字**（粗體）、[藍]文字[/藍]、[橘]文字[/橘]，並相容舊寫法 [[b]] / [[blue]] / [[focus]]。
+    """
+    import re
     s = html.escape(str(text), quote=False)
     for tag, op, cl in (("blue", '<span class="blue">', "</span>"),
                         ("focus", '<span class="focus">', "</span>"),
                         ("b", "<b>", "</b>")):
         s = s.replace(f"[[{tag}]]", op).replace(f"[[/{tag}]]", cl)
+    s = re.sub(r"\[藍\](.+?)\[/藍\]", r'<span class="blue">\1</span>', s)
+    s = re.sub(r"\[橘\](.+?)\[/橘\]", r'<span class="focus">\1</span>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     return s
 
 
@@ -114,8 +127,19 @@ def build_html(d: dict) -> str:
         style = f' style="font-size:{int(size)}px"' if size else ""
         cards_html.append(
             f'<div class="card"><div class="clabel">{rich(c.get("label",""))}</div>'
-            f'<div class="big {tone_cls}"{style}>{val}</div><div class="note">{note}</div></div>')
+            f'<div class="big {tone_cls}{' multi' if len(lines(c.get('value'))) > 1 else ''}"{style}>{val}</div><div class="note">{note}</div></div>')
     op = "<br>".join(rich(o) for o in lines(d.get("opinion")))
+    op_style = ""
+    if d.get("opinion_size") is not None:
+        try:
+            osz = int(round(float(d.get("opinion_size"))))
+        except (TypeError, ValueError):
+            osz = 34
+        osz = min(38, max(22, osz))
+        olh = 1.65 if osz >= 32 else 1.58 if osz >= 27 else 1.52
+        op_style = f' style="font-size:{osz}px;line-height:{olh}"'
+        if osz != 34:
+            print(f"[info] 觀點字級 {osz}px（行高 {olh}）", file=sys.stderr)
     tag = f'<span class="tag">{rich(d["tag"])}</span>' if d.get("tag") else ""
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="grid"></div>
@@ -131,8 +155,8 @@ def build_html(d: dict) -> str:
     <div class="cards">{"".join(cards_html)}</div>
   </div>
   <div class="op">
-    <div class="oplabel"><span class="en">LEO'S TAKE</span><span class="zh">{rich(d.get("opinion_label", "LEO 觀點"))}</span></div>
-    <div class="optext">{op}</div>
+    <div class="oplabel"><span class="en">LEO'S NOTE</span><span class="zh">{rich(d.get("opinion_label", "主編筆記"))}</span></div>
+    <div class="optext"{op_style}>{op}</div>
   </div>
   <div class="spacer"></div>
   <div class="foot">
@@ -150,6 +174,13 @@ def render(html_path: str, png_path: str) -> dict:
         pg = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=1)
         pg.goto("file://" + os.path.abspath(html_path))
         pg.evaluate("document.fonts.ready")
+        pg.evaluate("""() => {
+          for (const e of document.querySelectorAll('.big')) {
+            let size = parseFloat(getComputedStyle(e).fontSize);
+            const over = () => [...e.querySelectorAll('.ln2')].some(x => x.scrollWidth > e.clientWidth + 1);
+            while (size > 28 && over()) { size -= 1; e.style.fontSize = size + 'px'; }
+          }
+        }""")
         pg.wait_for_timeout(400)
         pg.screenshot(path=png_path)
         info = pg.evaluate("""() => {
