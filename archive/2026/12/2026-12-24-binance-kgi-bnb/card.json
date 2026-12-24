@@ -1,0 +1,49 @@
+{
+  "pill": "CRYPTO INSIGHT",
+  "date": "2026.12.24",
+  "tag": "全球・傳統金融",
+  "title": [
+    "幣安 × 凱基金控 × BNB Chain",
+    "[[blue]]傳統金融公開牽手區塊鏈[[/blue]]"
+  ],
+  "subtitle": "三方簽下全球合作框架，MOU 不等於產品上線",
+  "cards": [
+    {
+      "label": "合作性質",
+      "value": "合作框架",
+      "tone": "blue",
+      "note": [
+        "簽的是合作備忘錄",
+        "還不是產品上線"
+      ]
+    },
+    {
+      "label": "合作方向",
+      "value": "五大方向",
+      "tone": "ink",
+      "note": [
+        "RWA 代幣化、穩定幣",
+        "數位資產銀行服務",
+        "資金管理、跨境金融"
+      ]
+    },
+    {
+      "label": "合作層級",
+      "value": "全球框架",
+      "tone": "focus",
+      "note": [
+        "三方建立全球性合作框架",
+        "探索傳統金融",
+        "與區塊鏈的融合"
+      ]
+    }
+  ],
+  "opinion_label": "主編筆記",
+  "opinion_size": 31,
+  "opinion": [
+    "全球交易所、金融集團與公鏈公開簽下 MOU，代表傳統金融與區塊鏈的融合正在加速。",
+    "但 MOU 是**合作框架**，**MOU 不等於產品上線**；接下來要看的，是[藍]框架能不能真正走到落地[/藍]。"
+  ],
+  "slug": "2026-12-24-binance-kgi-bnb",
+  "source_url": "https://blockcast.it/2026/12/23/binance-kgi-bnb-chain-signed-mou-tokenization-digital-assets/"
+}
