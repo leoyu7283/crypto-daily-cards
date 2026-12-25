@@ -1,0 +1,49 @@
+{
+  "pill": "CRYPTO INSIGHT",
+  "date": "2026.12.25",
+  "tag": "資安・錢包",
+  "title": [
+    "WalletConnect 內部系統遭入侵",
+    "[[blue]]資產沒被盜，不代表沒事[[/blue]]"
+  ],
+  "subtitle": "Pay 付款者個資與後台聯絡資料外流，官方提醒嚴防假冒釣魚",
+  "cards": [
+    {
+      "label": "外流資料",
+      "value": "付款者個資",
+      "tone": "blue",
+      "note": [
+        "部分 WalletConnect Pay",
+        "付款者個資與後台",
+        "聯絡資料、專案 ID"
+      ]
+    },
+    {
+      "label": "錢包資產",
+      "value": "暫無入侵",
+      "tone": "ink",
+      "note": [
+        "不持有私鑰與助記詞",
+        "目前無證據顯示",
+        "連線或交易遭入侵"
+      ]
+    },
+    {
+      "label": "真正風險",
+      "value": "精準釣魚",
+      "tone": "focus",
+      "note": [
+        "對方講得出真實資料",
+        "假客服、假錢包訊息",
+        "接下來最容易中招"
+      ]
+    }
+  ],
+  "opinion_label": "主編筆記",
+  "opinion_size": 30,
+  "opinion": [
+    "官方強調不持有私鑰、錢包連線也正常，看似鬆一口氣。但個資外流後，詐騙訊息可以**直接講出你的真實資料（逼真度↑）**。現階段不是急著換錢包，[藍]真正該防的是接下來的冒充[/藍]：任何自稱客服、錢包或官方的訊息，[橘]先預設為假再小心查證[/橘]。"
+  ],
+  "slug": "2026-12-25-walletconnect-breach",
+  "source_url": "https://abmedia.io/walletconnect-pay-data-breach"
+}
