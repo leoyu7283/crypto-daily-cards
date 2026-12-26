@@ -1,0 +1,50 @@
+{
+  "pill": "CRYPTO INSIGHT",
+  "date": "2026.12.26",
+  "tag": "交易所・資安",
+  "title": [
+    "Coinbase 存款漏洞遭竊",
+    "[[blue]]官方稱「少量」，鏈上估逾 8,000 萬[[/blue]]"
+  ],
+  "subtitle": "官方強調客戶資金安全且未公布金額，鏈上追蹤估算流出達 8,000 萬至 8,600 萬美元",
+  "cards": [
+    {
+      "label": "漏洞原因",
+      "value": "存款處理",
+      "tone": "blue",
+      "note": [
+        "資安長證實為存款",
+        "處理流程漏洞，已修補",
+        "強調系統與用戶未受影響"
+      ]
+    },
+    {
+      "label": "鏈上估算",
+      "value": "8,000萬+",
+      "tone": "focus",
+      "note": [
+        "美元，多機構估 8,000–8,600 萬",
+        "官方稱「少量自有現金」",
+        "未公布實際損失金額"
+      ]
+    },
+    {
+      "label": "規模對照",
+      "value": "近一季淨利",
+      "tone": "ink",
+      "note": [
+        "占 86 億現金儲備不到 1%",
+        "卻略高於 Q3 經調整淨利",
+        "約 7,800 萬美元"
+      ]
+    }
+  ],
+  "opinion_label": "主編筆記",
+  "opinion_size": 26,
+  "opinion": [
+    "對帳上有 86 億美元現金的 Coinbase 來說，8,000 萬美元不到 1%，說「少量」勉強講得通。但這數字已**略高於它 Q3 經調整淨利（約 7,800 萬美元）**。",
+    "客戶資金安全固然鬆口氣，但[藍]官方不給數字、也不回應鏈上估算[/藍]，[橘]透明度落差[/橘]本身就是交易所風險的一部分。"
+  ],
+  "slug": "2026-12-26-coinbase-deposit-bug",
+  "source_url": "https://www.blocktempo.com/coinbase-confirms-platform-bug-corporate-cash-stolen-customer-funds-safe"
+}

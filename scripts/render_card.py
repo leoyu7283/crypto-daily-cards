@@ -46,9 +46,10 @@ body{font-family:'Inter','NTC','Noto Sans CJK TC',sans-serif;color:#0F172A;backg
 .date{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:24px;color:#475569;letter-spacing:.06em}
 .tag{padding:8px 16px;border-radius:8px;background:#F1F5F9;color:#334155;font-size:22px;font-weight:600;letter-spacing:.04em}
 h1{margin-top:60px;font-size:70px;font-weight:800;line-height:1.22;letter-spacing:-.01em}
+h1 .tline{display:block;white-space:nowrap}
 .blue{color:#2563EB}
 .focus{color:#EA580C}
-.sub{margin-top:26px;font-size:32px;font-weight:500;color:#475569;line-height:1.5}
+.sub{margin-top:26px;font-size:32px;font-weight:500;color:#475569;height:48px;line-height:48px;white-space:nowrap}
 .sec{margin-top:66px}
 .seclabel{display:flex;align-items:center;gap:16px;font-family:'JetBrains Mono','NTC',monospace;font-size:20px;font-weight:600;letter-spacing:.16em;color:#475569}
 .seclabel .ln{flex:1;height:1px;background:#E2E8F0}
@@ -66,6 +67,7 @@ h1{margin-top:60px;font-size:70px;font-weight:800;line-height:1.22;letter-spacin
 .big{height:62px;display:flex;flex-direction:column;justify-content:flex-end}
 .big.multi{height:auto;min-height:62px}
 .note{margin-top:12px;font-size:22px;font-weight:500;color:#475569;line-height:1.45;letter-spacing:-.01em}
+.note .nline{display:block;white-space:nowrap;height:31.9px;line-height:31.9px}
 .op{margin-top:44px;background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:22px;
  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10);
  position:relative;overflow:hidden;padding:40px 44px 44px 48px;flex-shrink:0}
@@ -115,14 +117,14 @@ def build_html(d: dict) -> str:
     if focus_n > 1:
         print(f"[warn] 暖橘紅強調出現 {focus_n} 次，定案規格建議全張只用一次", file=sys.stderr)
 
-    title = "<br>".join(rich(t) for t in lines(d.get("title")))
+    title = "".join(f'<span class="tline">{rich(t)}</span>' for t in lines(d.get("title")))
     sec = d.get("section", ["KEY FACTS", "關鍵事實"])
     cards_html = []
     for c in cards:
         tone = c.get("tone", "ink")
         tone_cls = tone if tone in ("blue", "focus") else ""
         val = "".join(f'<span class="ln2">{rich(v)}</span>' for v in lines(c.get("value")))
-        note = "<br>".join(rich(n) for n in lines(c.get("note")))
+        note = "".join(f'<span class="nline">{rich(n)}</span>' for n in lines(c.get("note")))
         size = c.get("size")
         style = f' style="font-size:{int(size)}px"' if size else ""
         cards_html.append(
@@ -175,6 +177,21 @@ def render(html_path: str, png_path: str) -> dict:
         pg.goto("file://" + os.path.abspath(html_path))
         pg.evaluate("document.fonts.ready")
         pg.evaluate("""() => {
+          for (const e of document.querySelectorAll('h1 .tline')) {
+            let size = parseFloat(getComputedStyle(e).fontSize);
+            while (size > 36 && e.scrollWidth > e.clientWidth + 1) { size -= 1; e.style.fontSize = size + 'px'; }
+          }
+          const sub = document.querySelector('.sub');
+          if (sub) {
+            let size = 32;
+            sub.style.fontSize = size + 'px';
+            while (size > 16 && sub.scrollWidth > sub.clientWidth + 1) { size -= 1; sub.style.fontSize = size + 'px'; }
+          }
+          for (const e of document.querySelectorAll('.note .nline')) {
+            let size = 22;
+            e.style.fontSize = size + 'px';
+            while (size > 14 && e.scrollWidth > e.clientWidth + 1) { size -= 1; e.style.fontSize = size + 'px'; }
+          }
           for (const e of document.querySelectorAll('.big')) {
             let size = parseFloat(getComputedStyle(e).fontSize);
             const over = () => [...e.querySelectorAll('.ln2')].some(x => x.scrollWidth > e.clientWidth + 1);
@@ -187,10 +204,14 @@ def render(html_path: str, png_path: str) -> dict:
           const q = s => document.querySelector(s).getBoundingClientRect();
           const warns = [];
           for (const h of document.querySelectorAll('h1')) {
+            const lines = h.querySelectorAll('.tline');
             const lh = parseFloat(getComputedStyle(h).lineHeight);
-            if (h.getBoundingClientRect().height > lh * (h.innerHTML.split('<br>').length) + 4) warns.push('標題有非預期換行');
+            if (h.getBoundingClientRect().height > lh * Math.max(lines.length, 1) + 4) warns.push('標題有非預期換行');
+            for (const e of lines) {
+              if (e.scrollWidth > e.clientWidth + 1) warns.push('文字溢出: ' + e.textContent);
+            }
           }
-          for (const e of document.querySelectorAll('.big .ln2, .note, .sub')) {
+          for (const e of document.querySelectorAll('.big .ln2, .note .nline, .sub')) {
             if (e.scrollWidth > e.clientWidth + 1) warns.push('文字溢出: ' + e.textContent);
           }
           const op = document.querySelector('.optext');
